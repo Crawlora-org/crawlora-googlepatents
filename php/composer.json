@@ -1,0 +1,49 @@
+{
+  "name": "crawlora/googlepatents",
+  "description": "PHP client for Crawlora's hosted Google Patents API. Access patent search, detail records, classification, citations, and similar patents.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "googlepatents",
+    "google-patents",
+    "googlepatents-api",
+    "google-patents-api",
+    "googlepatents-scraper",
+    "google-patents-scraper",
+    "googlepatents-data",
+    "google-patents-data",
+    "googlepatents-patent-search",
+    "googlepatents-detail-records",
+    "googlepatents-classification",
+    "googlepatents-citations",
+    "googlepatents-similar-patents"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Googlepatents\\": "src/Crawlora/Googlepatents/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Googlepatents\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=googlepatents-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-googlepatents",
+    "docs": "https://github.com/Crawlora-org/crawlora-googlepatents/blob/main/php/README.md"
+  }
+}

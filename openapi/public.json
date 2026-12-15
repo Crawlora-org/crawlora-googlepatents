@@ -1,0 +1,1212 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.CitedPatent": {
+      "properties": {
+        "assignee": {
+          "example": "Netzsch Maschinenfabrik",
+          "type": "string"
+        },
+        "priority_date": {
+          "example": "1985-12-27",
+          "type": "string"
+        },
+        "publication_date": {
+          "example": "1987-05-19",
+          "type": "string"
+        },
+        "publication_number": {
+          "example": "US4665582A",
+          "type": "string"
+        },
+        "title": {
+          "example": "Apparatus for shaking foundry moulds in a casting installation",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.Classification": {
+      "properties": {
+        "code": {
+          "example": "A47L9/00",
+          "type": "string"
+        },
+        "description": {
+          "example": "Details or accessories of suction cleaners",
+          "type": "string"
+        },
+        "is_cpc": {
+          "example": true,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.ClassificationRelation": {
+      "properties": {
+        "code": {
+          "example": "A61",
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "is_child": {
+          "type": "boolean"
+        },
+        "is_parent": {
+          "type": "boolean"
+        },
+        "is_related": {
+          "type": "boolean"
+        },
+        "name": {
+          "example": "A61 - MEDICAL OR VETERINARY SCIENCE; HYGIENE",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.ClassificationResponse": {
+      "properties": {
+        "code": {
+          "example": "A61K31/00",
+          "type": "string"
+        },
+        "description": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "name": {
+          "example": "A61K31/00 - Medicinal preparations containing organic active ingredients",
+          "type": "string"
+        },
+        "relations": {
+          "items": {
+            "$ref": "#/definitions/googlepatents.ClassificationRelation"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.CountryStatus": {
+      "properties": {
+        "country_code": {
+          "example": "US",
+          "type": "string"
+        },
+        "state": {
+          "example": "ACTIVE",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.CoverageCountry": {
+      "properties": {
+        "country_code": {
+          "example": "US",
+          "type": "string"
+        },
+        "years": {
+          "items": {
+            "$ref": "#/definitions/googlepatents.CoverageYear"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.CoverageResponse": {
+      "properties": {
+        "countries": {
+          "items": {
+            "$ref": "#/definitions/googlepatents.CoverageCountry"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.CoverageYear": {
+      "properties": {
+        "applications": {
+          "example": "1712467",
+          "type": "string"
+        },
+        "grants": {
+          "example": "2802408",
+          "type": "string"
+        },
+        "year": {
+          "example": 2025,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.DetailResponse": {
+      "properties": {
+        "abstract": {
+          "example": "Battery-powered upright vacuum cleaners are disclosed.",
+          "type": "string"
+        },
+        "application_number": {
+          "example": "US15/620,213",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/definitions/googlepatents.CitedPatent"
+          },
+          "type": "array"
+        },
+        "cited_by": {
+          "items": {
+            "$ref": "#/definitions/googlepatents.CitedPatent"
+          },
+          "type": "array"
+        },
+        "claims": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "claims_count": {
+          "example": 19,
+          "type": "integer"
+        },
+        "classifications": {
+          "items": {
+            "$ref": "#/definitions/googlepatents.Classification"
+          },
+          "type": "array"
+        },
+        "country_code": {
+          "example": "US",
+          "type": "string"
+        },
+        "country_name": {
+          "example": "United States",
+          "type": "string"
+        },
+        "current_assignees": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "description": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "expiration_date": {
+          "example": "2038-04-26",
+          "type": "string"
+        },
+        "family_members": {
+          "items": {
+            "$ref": "#/definitions/googlepatents.FamilyMember"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "example": "2026-08-15T12:00:00Z",
+          "type": "string"
+        },
+        "filing_date": {
+          "example": "2017-06-12",
+          "type": "string"
+        },
+        "inventors": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind_code": {
+          "example": "B2",
+          "type": "string"
+        },
+        "legal_status": {
+          "example": "Active",
+          "type": "string"
+        },
+        "original_assignees": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "pdf_url": {
+          "example": "https://patentimages.storage.googleapis.com/ae/9f/51/f34dc3bf93426e/US10758101.pdf",
+          "type": "string"
+        },
+        "prior_art_keywords": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "priority_date": {
+          "example": "2017-06-12",
+          "type": "string"
+        },
+        "publication_date": {
+          "example": "2020-09-01",
+          "type": "string"
+        },
+        "publication_number": {
+          "example": "US10758101B2",
+          "type": "string"
+        },
+        "similar_documents": {
+          "items": {
+            "$ref": "#/definitions/googlepatents.SimilarDocument"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "example": "https://patents.google.com/patent/US10758101B2/en",
+          "type": "string"
+        },
+        "title": {
+          "example": "Upright vacuum cleaner with battery support plate",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.FacetEntry": {
+      "properties": {
+        "key": {
+          "example": "Emerson Electric Co.",
+          "type": "string"
+        },
+        "value": {
+          "example": 666,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.FamilyMember": {
+      "properties": {
+        "publication_date": {
+          "example": "2018-12-13",
+          "type": "string"
+        },
+        "publication_number": {
+          "example": "US20180353038A1",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.RecentEntry": {
+      "properties": {
+        "publication_number": {
+          "example": "US10758101B2",
+          "type": "string"
+        },
+        "title": {
+          "example": "Adjustable venous cannula and method of treating a patient",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://patents.google.com/patent/US10758101B2/en",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.RecentResponse": {
+      "properties": {
+        "count": {
+          "example": 329,
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/googlepatents.RecentEntry"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "week": {
+          "example": "2026-W20",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.SearchResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "many_results": {
+          "example": false,
+          "type": "boolean"
+        },
+        "page": {
+          "example": 0,
+          "type": "integer"
+        },
+        "query": {
+          "example": "battery",
+          "type": "string"
+        },
+        "results": {
+          "items": {
+            "$ref": "#/definitions/googlepatents.SearchResult"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "top_assignees": {
+          "items": {
+            "$ref": "#/definitions/googlepatents.FacetEntry"
+          },
+          "type": "array"
+        },
+        "top_classifications": {
+          "items": {
+            "$ref": "#/definitions/googlepatents.FacetEntry"
+          },
+          "type": "array"
+        },
+        "top_inventors": {
+          "items": {
+            "$ref": "#/definitions/googlepatents.FacetEntry"
+          },
+          "type": "array"
+        },
+        "total_pages": {
+          "example": 100,
+          "type": "integer"
+        },
+        "total_results": {
+          "example": 112795,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.SearchResult": {
+      "properties": {
+        "assignee": {
+          "example": "Emerson Electric Co",
+          "type": "string"
+        },
+        "country_status": {
+          "items": {
+            "$ref": "#/definitions/googlepatents.CountryStatus"
+          },
+          "type": "array"
+        },
+        "detail_url": {
+          "example": "https://patents.google.com/patent/US10758101B2/en",
+          "type": "string"
+        },
+        "filing_date": {
+          "example": "2017-06-12",
+          "type": "string"
+        },
+        "grant_date": {
+          "example": "2020-09-01",
+          "type": "string"
+        },
+        "inventor": {
+          "example": "Thomas E. Fogarty, Jr.",
+          "type": "string"
+        },
+        "is_similar_document": {
+          "example": false,
+          "type": "boolean"
+        },
+        "language": {
+          "example": "en",
+          "type": "string"
+        },
+        "pdf_url": {
+          "type": "string"
+        },
+        "priority_date": {
+          "example": "2017-06-12",
+          "type": "string"
+        },
+        "publication_date": {
+          "example": "2020-09-01",
+          "type": "string"
+        },
+        "publication_number": {
+          "example": "US10758101B2",
+          "type": "string"
+        },
+        "snippet": {
+          "example": "a battery support plate adapted to support a battery...",
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        },
+        "title": {
+          "example": "Upright vacuum cleaner with battery support plate",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.SimilarDocument": {
+      "properties": {
+        "publication_date": {
+          "example": "1990-06-26",
+          "type": "string"
+        },
+        "publication_number": {
+          "example": "CA1270625A",
+          "type": "string"
+        },
+        "title": {
+          "example": "Method and apparatus for setting pattern frame and press die",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.SuggestEntry": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "value": {
+          "example": "John Cronin",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.SuggestResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "field": {
+          "example": "inventor",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "suggestions": {
+          "items": {
+            "$ref": "#/definitions/googlepatents.SuggestEntry"
+          },
+          "type": "array"
+        },
+        "value": {
+          "example": "John",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.classificationResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/googlepatents.ClassificationResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.coverageResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/googlepatents.CoverageResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.detailResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/googlepatents.DetailResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.recentResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/googlepatents.RecentResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/googlepatents.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "googlepatents.suggestResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/googlepatents.SuggestResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/googlepatents/classification": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a CPC classification symbol's official title, its position in the classification tree (parent/child symbols), related symbols, and its full scope-note description. Accepts a symbol at any level, e.g. a section (\"A\"), a class (\"A61\"), a subclass (\"A61K\"), or a full group/subgroup (\"A61K31/00\"). Public data, sourced from Google Patents' own search API.",
+        "operationId": "googlepatents-classification",
+        "parameters": [
+          {
+            "description": "CPC classification symbol",
+            "in": "query",
+            "name": "code",
+            "required": true,
+            "type": "string",
+            "x-example": "A61K31/00"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/googlepatents.classificationResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Look up a Cooperative Patent Classification (CPC) symbol",
+        "tags": [
+          "googlepatents"
+        ]
+      }
+    },
+    "/googlepatents/coverage": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns how many patent grants and applications Google Patents has indexed, per patent office/country, per year, across every authority it covers. Public data, sourced from Google Patents' own search API.",
+        "operationId": "googlepatents-coverage",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/googlepatents.coverageResponseDoc"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Google Patents database coverage: grants and applications indexed per country per year",
+        "tags": [
+          "googlepatents"
+        ]
+      }
+    },
+    "/googlepatents/detail": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a single patent's detail: title, abstract, inventors, assignees, dates, legal status, CPC/IPC classifications, claims, description, patent citations, cited-by patents, family members, and similar documents. `number` is a publication number such as `US10758101B2`, `EP1000000A1`, or `WO2020123456A1`. To search or browse by keyword, inventor, or assignee instead of a known publication number, use `/googlepatents/search`.",
+        "operationId": "googlepatents-detail",
+        "parameters": [
+          {
+            "description": "Publication number, e.g. US10758101B2",
+            "in": "query",
+            "name": "number",
+            "required": true,
+            "type": "string",
+            "x-example": "US10758101B2"
+          },
+          {
+            "description": "Language code for the translated page, default en",
+            "in": "query",
+            "name": "lang",
+            "type": "string",
+            "x-example": "en"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/googlepatents.detailResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "A single patent's bibliographic data, abstract, claims, description, citations, and family",
+        "tags": [
+          "googlepatents"
+        ]
+      }
+    },
+    "/googlepatents/recent": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the patent publications Google Patents' bulk sitemap indexes for one ISO 8601 week (format YYYY-Www, e.g. \"2026-W20\"): publication number, title, and detail-page URL for each. Useful for browsing recently published patents without a search query. Public data, sourced from Google Patents' own sitemap.",
+        "operationId": "googlepatents-recent",
+        "parameters": [
+          {
+            "description": "ISO 8601 week, format YYYY-Www",
+            "in": "query",
+            "name": "week",
+            "required": true,
+            "type": "string",
+            "x-example": "2026-W20"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/googlepatents.recentResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse patent publications indexed by Google Patents for one ISO week",
+        "tags": [
+          "googlepatents"
+        ]
+      }
+    },
+    "/googlepatents/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Google Patents' full index by free-text query, with optional inventor, assignee, patent office, status, type, language, and date filters. Returns a page of hits plus top-assignee/top-inventor/top-classification breakdowns over the full result set.",
+        "operationId": "googlepatents-search",
+        "parameters": [
+          {
+            "description": "Free-text search query",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "battery"
+          },
+          {
+            "description": "Filter by inventor name",
+            "in": "query",
+            "name": "inventor",
+            "type": "string",
+            "x-example": "Thomas Fogarty"
+          },
+          {
+            "description": "Filter by assignee/applicant name",
+            "in": "query",
+            "name": "assignee",
+            "type": "string",
+            "x-example": "Emerson Electric"
+          },
+          {
+            "description": "Filter by patent office/authority code, e.g. US, EP, WO, CN, JP",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "description": "Filter by legal status. Allowed values: GRANT, APPLICATION",
+            "enum": [
+              "GRANT",
+              "APPLICATION"
+            ],
+            "in": "query",
+            "name": "status",
+            "type": "string",
+            "x-example": "GRANT"
+          },
+          {
+            "description": "Filter by document type. Allowed values: PATENT, DESIGN",
+            "enum": [
+              "PATENT",
+              "DESIGN"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string",
+            "x-example": "PATENT"
+          },
+          {
+            "description": "Filter by document language. Allowed values: ENGLISH, GERMAN, CHINESE, FRENCH, SPANISH, ARABIC, JAPANESE, KOREAN, PORTUGUESE, RUSSIAN, ITALIAN, DUTCH, SWEDISH, FINNISH, NORWEGIAN, DANISH",
+            "enum": [
+              "ENGLISH",
+              "GERMAN",
+              "CHINESE",
+              "FRENCH",
+              "SPANISH",
+              "ARABIC",
+              "JAPANESE",
+              "KOREAN",
+              "PORTUGUESE",
+              "RUSSIAN",
+              "ITALIAN",
+              "DUTCH",
+              "SWEDISH",
+              "FINNISH",
+              "NORWEGIAN",
+              "DANISH"
+            ],
+            "in": "query",
+            "name": "language",
+            "type": "string",
+            "x-example": "ENGLISH"
+          },
+          {
+            "description": "Which date before/after filter. Allowed values: priority, filing, publication. Defaults to priority when before/after is set",
+            "enum": [
+              "priority",
+              "filing",
+              "publication"
+            ],
+            "in": "query",
+            "name": "date_field",
+            "type": "string",
+            "x-example": "priority"
+          },
+          {
+            "description": "Only results dated on or before this date (YYYY-MM-DD)",
+            "in": "query",
+            "name": "before",
+            "type": "string",
+            "x-example": "2021-12-31"
+          },
+          {
+            "description": "Only results dated on or after this date (YYYY-MM-DD)",
+            "in": "query",
+            "name": "after",
+            "type": "string",
+            "x-example": "2020-01-01"
+          },
+          {
+            "description": "Sort order. Allowed values: relevance, new, old. Defaults to relevance",
+            "enum": [
+              "relevance",
+              "new",
+              "old"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "relevance"
+          },
+          {
+            "description": "Results per page, default 10, max 100",
+            "in": "query",
+            "name": "num",
+            "type": "integer",
+            "x-example": 10
+          },
+          {
+            "description": "Page number, 0-indexed, default 0",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 0
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/googlepatents.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Google Patents by keyword, inventor, assignee, and other filters",
+        "tags": [
+          "googlepatents"
+        ]
+      }
+    },
+    "/googlepatents/suggest": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Google Patents' own autocomplete suggestions for an inventor or assignee name as the user types, the same suggestions shown by the Inventor/Assignee fields on Google Patents' advanced search page. Public data, sourced from Google Patents' own search API.",
+        "operationId": "googlepatents-suggest",
+        "parameters": [
+          {
+            "description": "Which field to autocomplete. Allowed values: inventor, assignee",
+            "enum": [
+              "inventor",
+              "assignee"
+            ],
+            "in": "query",
+            "name": "field",
+            "required": true,
+            "type": "string",
+            "x-example": "inventor"
+          },
+          {
+            "description": "Partial name typed so far",
+            "in": "query",
+            "name": "value",
+            "required": true,
+            "type": "string",
+            "x-example": "John"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/googlepatents.suggestResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Autocomplete an inventor or assignee name for Google Patents search",
+        "tags": [
+          "googlepatents"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "googlepatents"
+    }
+  ]
+}

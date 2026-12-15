@@ -1,0 +1,448 @@
+{
+  "platform": "googlepatents",
+  "operationCount": 6,
+  "operationIds": [
+    "googlepatents-classification",
+    "googlepatents-coverage",
+    "googlepatents-detail",
+    "googlepatents-recent",
+    "googlepatents-search",
+    "googlepatents-suggest"
+  ],
+  "methods": {
+    "classification": "googlepatents-classification",
+    "coverage": "googlepatents-coverage",
+    "detail": "googlepatents-detail",
+    "recent": "googlepatents-recent",
+    "search": "googlepatents-search",
+    "suggest": "googlepatents-suggest"
+  },
+  "operations": {
+    "googlepatents-classification": {
+      "id": "googlepatents-classification",
+      "method": "GET",
+      "path": "/googlepatents/classification",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "code",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "CPC classification symbol",
+          "in": "query",
+          "name": "code",
+          "required": true,
+          "type": "string",
+          "x-example": "A61K31/00"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "googlepatents-coverage": {
+      "id": "googlepatents-coverage",
+      "method": "GET",
+      "path": "/googlepatents/coverage",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "googlepatents-detail": {
+      "id": "googlepatents-detail",
+      "method": "GET",
+      "path": "/googlepatents/detail",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "number",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "lang",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Publication number, e.g. US10758101B2",
+          "in": "query",
+          "name": "number",
+          "required": true,
+          "type": "string",
+          "x-example": "US10758101B2"
+        },
+        {
+          "description": "Language code for the translated page, default en",
+          "in": "query",
+          "name": "lang",
+          "type": "string",
+          "x-example": "en"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "googlepatents-recent": {
+      "id": "googlepatents-recent",
+      "method": "GET",
+      "path": "/googlepatents/recent",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "week",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "ISO 8601 week, format YYYY-Www",
+          "in": "query",
+          "name": "week",
+          "required": true,
+          "type": "string",
+          "x-example": "2026-W20"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "googlepatents-search": {
+      "id": "googlepatents-search",
+      "method": "GET",
+      "path": "/googlepatents/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "inventor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "assignee",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "GRANT",
+            "APPLICATION"
+          ]
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "PATENT",
+            "DESIGN"
+          ]
+        },
+        {
+          "name": "language",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "ENGLISH",
+            "GERMAN",
+            "CHINESE",
+            "FRENCH",
+            "SPANISH",
+            "ARABIC",
+            "JAPANESE",
+            "KOREAN",
+            "PORTUGUESE",
+            "RUSSIAN",
+            "ITALIAN",
+            "DUTCH",
+            "SWEDISH",
+            "FINNISH",
+            "NORWEGIAN",
+            "DANISH"
+          ]
+        },
+        {
+          "name": "date_field",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "priority",
+            "filing",
+            "publication"
+          ]
+        },
+        {
+          "name": "before",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "after",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "relevance",
+            "new",
+            "old"
+          ]
+        },
+        {
+          "name": "num",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text search query",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "battery"
+        },
+        {
+          "description": "Filter by inventor name",
+          "in": "query",
+          "name": "inventor",
+          "type": "string",
+          "x-example": "Thomas Fogarty"
+        },
+        {
+          "description": "Filter by assignee/applicant name",
+          "in": "query",
+          "name": "assignee",
+          "type": "string",
+          "x-example": "Emerson Electric"
+        },
+        {
+          "description": "Filter by patent office/authority code, e.g. US, EP, WO, CN, JP",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "description": "Filter by legal status. Allowed values: GRANT, APPLICATION",
+          "enum": [
+            "GRANT",
+            "APPLICATION"
+          ],
+          "in": "query",
+          "name": "status",
+          "type": "string",
+          "x-example": "GRANT"
+        },
+        {
+          "description": "Filter by document type. Allowed values: PATENT, DESIGN",
+          "enum": [
+            "PATENT",
+            "DESIGN"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string",
+          "x-example": "PATENT"
+        },
+        {
+          "description": "Filter by document language. Allowed values: ENGLISH, GERMAN, CHINESE, FRENCH, SPANISH, ARABIC, JAPANESE, KOREAN, PORTUGUESE, RUSSIAN, ITALIAN, DUTCH, SWEDISH, FINNISH, NORWEGIAN, DANISH",
+          "enum": [
+            "ENGLISH",
+            "GERMAN",
+            "CHINESE",
+            "FRENCH",
+            "SPANISH",
+            "ARABIC",
+            "JAPANESE",
+            "KOREAN",
+            "PORTUGUESE",
+            "RUSSIAN",
+            "ITALIAN",
+            "DUTCH",
+            "SWEDISH",
+            "FINNISH",
+            "NORWEGIAN",
+            "DANISH"
+          ],
+          "in": "query",
+          "name": "language",
+          "type": "string",
+          "x-example": "ENGLISH"
+        },
+        {
+          "description": "Which date before/after filter. Allowed values: priority, filing, publication. Defaults to priority when before/after is set",
+          "enum": [
+            "priority",
+            "filing",
+            "publication"
+          ],
+          "in": "query",
+          "name": "date_field",
+          "type": "string",
+          "x-example": "priority"
+        },
+        {
+          "description": "Only results dated on or before this date (YYYY-MM-DD)",
+          "in": "query",
+          "name": "before",
+          "type": "string",
+          "x-example": "2021-12-31"
+        },
+        {
+          "description": "Only results dated on or after this date (YYYY-MM-DD)",
+          "in": "query",
+          "name": "after",
+          "type": "string",
+          "x-example": "2020-01-01"
+        },
+        {
+          "description": "Sort order. Allowed values: relevance, new, old. Defaults to relevance",
+          "enum": [
+            "relevance",
+            "new",
+            "old"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "relevance"
+        },
+        {
+          "description": "Results per page, default 10, max 100",
+          "in": "query",
+          "name": "num",
+          "type": "integer",
+          "x-example": 10
+        },
+        {
+          "description": "Page number, 0-indexed, default 0",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 0
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "googlepatents-suggest": {
+      "id": "googlepatents-suggest",
+      "method": "GET",
+      "path": "/googlepatents/suggest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "field",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "inventor",
+            "assignee"
+          ]
+        },
+        {
+          "name": "value",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Which field to autocomplete. Allowed values: inventor, assignee",
+          "enum": [
+            "inventor",
+            "assignee"
+          ],
+          "in": "query",
+          "name": "field",
+          "required": true,
+          "type": "string",
+          "x-example": "inventor"
+        },
+        {
+          "description": "Partial name typed so far",
+          "in": "query",
+          "name": "value",
+          "required": true,
+          "type": "string",
+          "x-example": "John"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
